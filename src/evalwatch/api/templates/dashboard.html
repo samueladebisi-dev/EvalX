@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% block title %}{{ app_name }} · evalwatch{% endblock %}
+{% block content %}
+<div>
+  <h1>{{ app_name }}</h1>
+  <div class="sub">Production traffic, last 7 days. Trends cover the last {{ days }} days.</div>
+</div>
+
+<section class="grid kpis">
+  <div class="card kpi">
+    <div class="label">Pass rate</div>
+    <div class="value {{ 'good' if pass_rate is not none and pass_rate >= 0.75 else 'bad' }}">
+      {{ '%.1f%%' % (pass_rate * 100) if pass_rate is not none else '–' }}</div>
+    <div class="hint">answers passing every check</div>
+  </div>
+  <div class="card kpi">
+    <div class="label">Interactions</div>
+    <div class="value">{{ '{:,}'.format(ops.interactions) }}</div>
+    <div class="hint">scored in the last 7 days</div>
+  </div>
+  <div class="card kpi">
+    <div class="label">Latency p95</div>
+    <div class="value">{{ '%.0f' % ops.latency_p95_ms if ops.latency_p95_ms is not none else '–' }}<small> ms</small></div>
+    <div class="hint">p50 {{ '%.0f' % ops.latency_p50_ms if ops.latency_p50_ms is not none else '–' }} ms</div>
+  </div>
+  <div class="card kpi">
+    <div class="label">Cost / 1k answers</div>
+    <div class="value">${{ '%.2f' % ops.cost_per_1k_usd if ops.cost_per_1k_usd is not none else '–' }}</div>
+    <div class="hint">${{ '%.2f' % ops.cost_total_usd }} total</div>
+  </div>
+</section>
+
+<section class="grid two">
+  <div class="card">
+    <h2>Quality over time</h2>
+    <div class="chart-wrap"><canvas id="trend"></canvas></div>
+  </div>
+  <div class="card">
+    <h2>Alerts</h2>
+    {% for a in alerts %}
+      <div class="alert"><span class="badge {{ a.severity }}">{{ a.severity }}</span>
+        <div><strong>{{ a.rule }}</strong><div class="sub">{{ a.message }}</div></div></div>
+    {% else %}
+      <div class="empty"><span class="badge ok">ok</span> No alerts in the last 24 hours.</div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="grid two">
+  <div class="card scroll">
+    <h2>Evaluators (last 7 days)</h2>
+    <table>
+      <tr><th>Evaluator</th><th>Mean and 95% CI</th><th>Mean</th><th>Pass</th><th>n</th></tr>
+      {% for m in metrics %}
+      <tr>
+        <td class="mono">{{ m.evaluator }}</td>
+        <td><div class="bar"><div class="fill" style="width: {{ (m.mean * 100)|round(1) }}%"></div>
+          <div class="ci" style="left: {{ (m.ci_low * 100)|round(1) }}%; width: {{ ((m.ci_high - m.ci_low) * 100)|round(1) }}%"></div></div></td>
+        <td>{{ '%.3f' % m.mean }}</td>
+        <td class="{{ 'good' if m.pass_rate >= 0.9 else ('warn' if m.pass_rate >= 0.75 else 'bad') }}">{{ '%.0f%%' % (m.pass_rate * 100) }}</td>
+        <td>{{ m.n }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  <div class="card scroll">
+    <h2>Releases</h2>
+    <table>
+      <tr><th>Version</th><th>Answers</th><th>First seen</th></tr>
+      {% for v in versions|reverse %}
+      <tr><td class="mono">{{ v.version }}</td><td>{{ '{:,}'.format(v.interactions) }}</td>
+        <td>{{ v.first_seen.strftime('%b %d') }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+</section>
+
+{% if comparison %}
+<section class="card scroll">
+  <h2>{{ versions[-2].version }} → {{ versions[-1].version }}: what changed</h2>
+  <div class="sub" style="margin-bottom:10px">Bootstrap 95% CI of the change; p-values from a permutation test (Welch's test when both sides have 200+ answers), corrected for
+    testing {{ comparison|length }} metrics at once (Holm-Bonferroni).</div>
+  <table>
+    <tr><th>Evaluator</th><th>Before</th><th>After</th><th>Change</th><th>95% CI</th><th>p</th><th>Verdict</th></tr>
+    {% for c in comparison|sort(attribute='delta') %}
+    <tr>
+      <td class="mono">{{ c.evaluator }}</td><td>{{ '%.3f' % c.baseline_mean }}</td><td>{{ '%.3f' % c.candidate_mean }}</td>
+      <td class="{{ 'good' if c.verdict == 'improved' else ('bad' if c.verdict == 'regressed' else '') }}">{{ '%+.3f' % c.delta }}</td>
+      <td class="mono">{{ '%+.3f' % c.ci_low }} … {{ '%+.3f' % c.ci_high }}</td>
+      <td>{{ "<0.001" if c.p_value < 0.001 else "%.3f" % c.p_value }}</td>
+      <td><span class="badge {{ c.verdict }}">{{ c.verdict.replace('_', ' ') }}</span></td>
+    </tr>
+    {% endfor %}
+  </table>
+</section>
+{% endif %}
+
+<section class="card scroll">
+  <h2>Recent failures</h2>
+  <table>
+    <tr><th>When</th><th>Version</th><th>Check</th><th>Question</th><th>Answer</th><th>Why</th></tr>
+    {% for f in failures %}
+    <tr>
+      <td class="nowrap">{{ f.created_at.strftime('%b %d %H:%M') }}</td>
+      <td class="mono">{{ f.version }}</td>
+      <td><span class="badge regressed">{{ f.evaluator }}</span></td>
+      <td class="clip" title="{{ f.prompt }}">{{ f.prompt }}</td>
+      <td class="clip" title="{{ f.response }}">{{ f.response }}</td>
+      <td class="why" title="{{ f.detail }}">{{ f.why }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6" class="empty">No failures.</td></tr>
+    {% endfor %}
+  </table>
+</section>
+
+{% if runs %}
+<section class="card scroll">
+  <h2>Offline evaluation runs</h2>
+  <table>
+    <tr><th>Run</th><th>Version</th><th>Dataset</th><th>Cases</th><th>Pass rate</th><th>Created</th></tr>
+    {% for r in runs %}
+    <tr><td class="mono">{{ r.name }}</td><td class="mono">{{ r.version }}</td><td class="mono">{{ r.dataset or '–' }}</td>
+      <td>{{ r.summary.get('cases', '–') }}</td>
+      <td>{{ '%.1f%%' % (r.summary.pass_rate * 100) if r.summary.get('pass_rate') is not none else '–' }}</td>
+      <td>{{ r.created_at.strftime('%b %d %H:%M') }}</td></tr>
+    {% endfor %}
+  </table>
+</section>
+{% endif %}
+
+<script>
+const series = {{ series | tojson }};
+const palette = ["#22c55e", "#38bdf8", "#a78bfa", "#fbbf24", "#f472b6"];
+const datasets = Object.entries(series.series).map(([name, data], i) => ({
+  label: name, data, borderColor: palette[i % palette.length], backgroundColor: "transparent",
+  tension: .3, pointRadius: 0, borderWidth: 2, spanGaps: true,
+}));
+datasets.unshift({ label: "pass rate (all checks)", data: series.pass_rate, borderColor: "#e8f1ec",
+  borderDash: [6, 4], borderWidth: 2, pointRadius: 0, tension: .3 });
+if (window.Chart) {
+  new Chart(document.getElementById("trend"), {
+    type: "line",
+    data: { labels: series.days, datasets },
+    options: {
+      maintainAspectRatio: false, interaction: { mode: "index", intersect: false },
+      scales: {
+        y: { min: 0, max: 1, grid: { color: "#1f2c27" }, ticks: { color: "#8aa197" } },
+        x: { grid: { display: false }, ticks: { color: "#8aa197", maxTicksLimit: 10 } },
+      },
+      plugins: { legend: { labels: { color: "#e8f1ec", boxWidth: 12 } } },
+    },
+  });
+}
+</script>
+{% endblock %}

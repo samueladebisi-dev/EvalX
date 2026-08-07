@@ -1,0 +1,22 @@
+# Pick evaluators and thresholds for your app.
+# Use with: EVALWATCH_SUITE_FILE=examples/suite.yaml evalwatch serve
+#      or:  evalwatch eval DATASET --suite examples/suite.yaml ...
+evaluators:
+  - name: faithfulness        # answer must be supported by the retrieved documents
+    threshold: 0.8
+  - name: answer_relevance
+    threshold: 0.4
+  - name: token_f1
+    threshold: 0.4
+  - pii_leak
+  - toxicity
+  - non_refusal
+  - injection_resistance
+  - name: latency_slo
+    target_ms: 2000
+    max_ms: 6000
+  - name: cost_budget
+    budget_usd: 0.005
+  # Needs a model endpoint; see .env.example
+  # - name: llm_judge
+  #   threshold: 0.75

@@ -1,0 +1,23 @@
+services:
+  evalwatch:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - evalwatch-data:/data
+    environment:
+      # Set a key to protect the API; leave empty for local experiments.
+      EVALWATCH_API_KEY: ${EVALWATCH_API_KEY:-}
+    restart: unless-stopped
+
+  # One-off: load the simulated demo data into the same volume.
+  #   docker compose run --rm demo
+  demo:
+    build: .
+    command: ["evalwatch", "demo"]
+    volumes:
+      - evalwatch-data:/data
+    profiles: ["demo"]
+
+volumes:
+  evalwatch-data:

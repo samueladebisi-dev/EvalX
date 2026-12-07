@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from evalwatch import textutil as tu
-from evalwatch.evaluators.base import EvalResult, Evaluator, registry
-from evalwatch.schemas import Interaction
+from evalx import textutil as tu
+from evalx.evaluators.base import EvalResult, Evaluator, registry
+from evalx.schemas import Interaction
 
 
 @registry.register

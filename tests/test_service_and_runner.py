@@ -4,10 +4,10 @@ from datetime import datetime, timedelta, timezone
 
 import pytest
 
-from evalwatch import demo, monitoring, runner, service
-from evalwatch.config import Settings
-from evalwatch.pricing import estimate_cost, price_for, set_price
-from evalwatch.schemas import Interaction
+from evalx import demo, monitoring, runner, service
+from evalx.config import Settings
+from evalx.pricing import estimate_cost, price_for, set_price
+from evalx.schemas import Interaction
 
 
 def test_ingest_stores_scores_and_cost(session, item, suite):
@@ -68,7 +68,7 @@ def test_dataset_loading_validates(tmp_path):
 
 
 def test_load_target_spec():
-    assert runner.load_target("evalwatch.demo:make_target") is demo.make_target
+    assert runner.load_target("evalx.demo:make_target") is demo.make_target
     with pytest.raises(ValueError):
         runner.load_target("no_colon")
 
@@ -146,7 +146,7 @@ def test_notify_posts_to_webhook():
         seen["body"] = request.content
         return httpx.Response(200)
 
-    from evalwatch.schemas import Alert
+    from evalx.schemas import Alert
 
     now = datetime.now(timezone.utc)
     alert = Alert(

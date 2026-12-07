@@ -1,6 +1,6 @@
-# Methodology: how evalwatch decides a change is real
+# Methodology: how evalx decides a change is real
 
-Evaluator scores are bounded, often skewed and sometimes binary (pass/fail), so evalwatch uses methods
+Evaluator scores are bounded, often skewed and sometimes binary (pass/fail), so evalx uses methods
 that do not assume a normal distribution, and switches to the normal approximation only where the
 central limit theorem makes it safe.
 
@@ -23,7 +23,7 @@ The confidence interval of the change always comes from the bootstrap.
 ## Many metrics at once
 
 Testing 13 metrics at a 5% level gives about a 49% chance that at least one looks "significant" by luck.
-evalwatch applies **Holm-Bonferroni** correction across all metrics in a comparison, and also requires the
+evalx applies **Holm-Bonferroni** correction across all metrics in a comparison, and also requires the
 change to exceed a minimum effect (1 point by default, 3 points for alerts). Both must hold before a metric
 is marked `regressed` or `improved`.
 
@@ -33,7 +33,7 @@ reason the release gate also protects critical metrics (below).
 
 ## The release gate
 
-`evalwatch gate BASELINE CANDIDATE` exits with status 1 when:
+`evalx gate BASELINE CANDIDATE` exits with status 1 when:
 
 * any metric is judged `regressed` by the rules above, or
 * a **protected** metric (by default `faithfulness` and `pii_leak`) drops by more than `--max-drop`, even

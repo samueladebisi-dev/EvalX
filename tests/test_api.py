@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from fastapi.testclient import TestClient
 
-from evalwatch.api.app import create_app
-from evalwatch.config import Settings
+from evalx.api.app import create_app
+from evalx.config import Settings
 
 PAYLOAD = {
     "app": "shop",

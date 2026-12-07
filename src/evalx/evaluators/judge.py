@@ -2,9 +2,9 @@
 
 Providers:
   * ``openai_compatible``: any server that speaks the OpenAI chat-completions format
-    (hosted APIs, or local servers such as Ollama and vLLM). Set ``EVALWATCH_JUDGE_BASE_URL``,
-    ``EVALWATCH_JUDGE_API_KEY`` and ``EVALWATCH_JUDGE_MODEL``.
-  * ``anthropic``: the Anthropic Messages API. Set ``ANTHROPIC_API_KEY`` and ``EVALWATCH_JUDGE_MODEL``.
+    (hosted APIs, or local servers such as Ollama and vLLM). Set ``EVALX_JUDGE_BASE_URL``,
+    ``EVALX_JUDGE_API_KEY`` and ``EVALX_JUDGE_MODEL``.
+  * ``anthropic``: the Anthropic Messages API. Set ``ANTHROPIC_API_KEY`` and ``EVALX_JUDGE_MODEL``.
 
 The judge is never on by default, so the project runs fully offline. Verdicts are cached by a hash
 of (rubric, model, prompt, response, reference), so re-running a suite does not pay twice.
@@ -22,8 +22,8 @@ from dataclasses import dataclass
 
 import httpx
 
-from evalwatch.evaluators.base import EvalResult, Evaluator, registry
-from evalwatch.schemas import Interaction
+from evalx.evaluators.base import EvalResult, Evaluator, registry
+from evalx.schemas import Interaction
 
 DEFAULT_RUBRIC = """You are grading a customer-support chatbot.
 Score the ANSWER from 1 to 5:
@@ -94,16 +94,16 @@ class JudgeClient:
 
     @classmethod
     def from_env(cls) -> JudgeClient:
-        provider = os.getenv("EVALWATCH_JUDGE_PROVIDER", "openai_compatible")
+        provider = os.getenv("EVALX_JUDGE_PROVIDER", "openai_compatible")
         key = (
             os.getenv("ANTHROPIC_API_KEY")
             if provider == "anthropic"
-            else os.getenv("EVALWATCH_JUDGE_API_KEY")
+            else os.getenv("EVALX_JUDGE_API_KEY")
         )
-        model = os.getenv("EVALWATCH_JUDGE_MODEL")
+        model = os.getenv("EVALX_JUDGE_MODEL")
         if not model:
-            raise JudgeError("set EVALWATCH_JUDGE_MODEL to use the llm_judge evaluator")
-        return cls(provider, model, key, os.getenv("EVALWATCH_JUDGE_BASE_URL"))
+            raise JudgeError("set EVALX_JUDGE_MODEL to use the llm_judge evaluator")
+        return cls(provider, model, key, os.getenv("EVALX_JUDGE_BASE_URL"))
 
     def _request(self, system: str, user: str) -> httpx.Request:
         if self.provider == "anthropic":

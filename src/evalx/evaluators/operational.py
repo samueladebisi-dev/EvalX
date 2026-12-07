@@ -5,9 +5,9 @@ from __future__ import annotations
 import json
 import re
 
-from evalwatch.evaluators.base import EvalResult, Evaluator, registry
-from evalwatch.pricing import estimate_cost
-from evalwatch.schemas import Interaction
+from evalx.evaluators.base import EvalResult, Evaluator, registry
+from evalx.pricing import estimate_cost
+from evalx.schemas import Interaction
 
 _FENCE = re.compile(r"^```(?:json)?\s*|\s*```$", re.M)
 

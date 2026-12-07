@@ -21,9 +21,9 @@ from pathlib import Path
 
 from sqlalchemy.orm import Session
 
-from evalwatch import runner, service
-from evalwatch.evaluators import Evaluator
-from evalwatch.schemas import Interaction
+from evalx import runner, service
+from evalx.evaluators import Evaluator
+from evalx.schemas import Interaction
 
 APP = "acme-support"
 

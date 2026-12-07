@@ -6,10 +6,10 @@ import httpx
 import pytest
 from fastapi.testclient import TestClient
 
-from evalwatch import cli
-from evalwatch.evaluators.judge import JudgeClient, JudgeError, LLMJudge, parse_verdict
-from evalwatch.schemas import Interaction
-from evalwatch.sdk import EvalWatch
+from evalx import cli
+from evalx.evaluators.judge import JudgeClient, JudgeError, LLMJudge, parse_verdict
+from evalx.schemas import Interaction
+from evalx.sdk import EvalX
 
 # ------------------------------------------------------------------ judge
 
@@ -71,7 +71,7 @@ def test_judge_hard_error_raises():
 
 
 def test_judge_needs_model(monkeypatch):
-    monkeypatch.delenv("EVALWATCH_JUDGE_MODEL", raising=False)
+    monkeypatch.delenv("EVALX_JUDGE_MODEL", raising=False)
     with pytest.raises(JudgeError):
         JudgeClient.from_env()
     with pytest.raises(ValueError):
@@ -95,7 +95,7 @@ class _ASGITransport(httpx.BaseTransport):
 
 
 def test_sdk_trace_decorator_end_to_end(client):
-    ew = EvalWatch(
+    ew = EvalX(
         "http://test", app="sdk-app", version="v9", transport=_ASGITransport(client), flush_interval=0.05
     )
 
@@ -113,7 +113,7 @@ def test_sdk_trace_decorator_end_to_end(client):
 
 
 def test_sdk_never_raises_on_server_failure():
-    ew = EvalWatch(
+    ew = EvalX(
         "http://down",
         app="a",
         version="1",

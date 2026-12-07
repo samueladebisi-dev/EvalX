@@ -1,8 +1,8 @@
-"""Client SDK: send interactions from your chatbot to an evalwatch server.
+"""Client SDK: send interactions from your chatbot to an evalx server.
 
-    from evalwatch.sdk import EvalWatch
+    from evalx.sdk import EvalX
 
-    ew = EvalWatch("http://localhost:8000", app="support-bot", version="v1.3", api_key="...")
+    ew = EvalX("http://localhost:8000", app="support-bot", version="v1.3", api_key="...")
 
     @ew.trace(model="medium-chat")
     def answer(question: str) -> str:
@@ -25,13 +25,13 @@ from typing import Any, TypeVar
 
 import httpx
 
-from evalwatch.schemas import Interaction
+from evalx.schemas import Interaction
 
-log = logging.getLogger("evalwatch")
+log = logging.getLogger("evalx")
 F = TypeVar("F", bound=Callable[..., Any])
 
 
-class EvalWatch:
+class EvalX:
     def __init__(
         self,
         base_url: str,
@@ -54,7 +54,7 @@ class EvalWatch:
         self._stop = threading.Event()
         self._idle = threading.Event()
         self._idle.set()
-        self._worker = threading.Thread(target=self._run, name="evalwatch-sender", daemon=True)
+        self._worker = threading.Thread(target=self._run, name="evalx-sender", daemon=True)
         self._worker.start()
         atexit.register(self.close)
 
@@ -70,7 +70,7 @@ class EvalWatch:
             self.dropped += 1
         except Exception:  # bad field values must not break the caller
             self.dropped += 1
-            log.exception("evalwatch: could not record interaction")
+            log.exception("evalx: could not record interaction")
 
     def trace(self, model: str = "unknown", prompt_arg: int | str = 0) -> Callable[[F], F]:
         """Decorator: records the function's input as the prompt, its return value as the response
@@ -142,4 +142,4 @@ class EvalWatch:
                 time.sleep(delay)
                 delay *= 2
         self.failed += len(batch)
-        log.warning("evalwatch: dropped a batch of %d interactions", len(batch))
+        log.warning("evalx: dropped a batch of %d interactions", len(batch))

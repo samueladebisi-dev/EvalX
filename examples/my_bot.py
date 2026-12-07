@@ -1,10 +1,10 @@
-"""An example target for `evalwatch eval`: replace the body with a call to your own chatbot.
+"""An example target for `evalx eval`: replace the body with a call to your own chatbot.
 
-    evalwatch eval examples/datasets/acme_support_eval.jsonl \
+    evalx eval examples/datasets/acme_support_eval.jsonl \
         --target examples.my_bot:answer --app my-bot --version v0.1
 """
 
-from evalwatch.runner import Case, TargetOutput
+from evalx.runner import Case, TargetOutput
 
 FAQ = {
     "refund": "Refunds are processed within 5 business days after we receive the returned item.",

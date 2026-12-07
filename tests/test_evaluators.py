@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import pytest
 
-from evalwatch.evaluators import DEFAULT_SUITE, EvalResult, Evaluator, Registry, build_suite, registry
-from evalwatch.schemas import Interaction
+from evalx.evaluators import DEFAULT_SUITE, EvalResult, Evaluator, Registry, build_suite, registry
+from evalx.schemas import Interaction
 
 
 def make(**kw) -> Interaction:

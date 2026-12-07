@@ -1,7 +1,7 @@
 """Token pricing used to estimate the cost of each answer.
 
 Prices are USD per one million tokens and are examples, not live list prices: providers change
-them often. Override or extend them with ``EVALWATCH_PRICING_FILE`` (a JSON file with the same
+them often. Override or extend them with ``EVALX_PRICING_FILE`` (a JSON file with the same
 shape) or by calling ``set_price``.
 """
 
@@ -21,7 +21,7 @@ _PRICES: dict[str, tuple[float, float]] = {
 
 
 def _load_overrides() -> None:
-    path = os.getenv("EVALWATCH_PRICING_FILE")
+    path = os.getenv("EVALX_PRICING_FILE")
     if path and Path(path).is_file():
         data = json.loads(Path(path).read_text())
         for model, (inp, out) in data.items():

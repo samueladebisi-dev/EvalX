@@ -16,9 +16,9 @@ from datetime import datetime, timedelta, timezone
 import httpx
 from sqlalchemy.orm import Session
 
-from evalwatch import service, stats
-from evalwatch.config import Settings
-from evalwatch.schemas import Alert
+from evalx import service, stats
+from evalx.config import Settings
+from evalx.schemas import Alert
 
 DRIFT_EVALUATORS = ("faithfulness", "reference_similarity", "answer_relevance", "token_f1")
 
@@ -125,7 +125,7 @@ def notify(alerts: list[Alert], webhook_url: str, app: str, client: httpx.Client
     """POST alerts to a Slack-compatible incoming webhook. Returns the HTTP status."""
     if not alerts:
         return 204
-    lines = [f"*evalwatch* alerts for `{app}`"] + [f"• [{a.severity}] {a.rule}: {a.message}" for a in alerts]
+    lines = [f"*evalx* alerts for `{app}`"] + [f"• [{a.severity}] {a.rule}: {a.message}" for a in alerts]
     http = client or httpx.Client(timeout=10)
     resp = http.post(webhook_url, json={"text": "\n".join(lines)})
     return resp.status_code

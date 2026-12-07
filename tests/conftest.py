@@ -3,11 +3,11 @@ from __future__ import annotations
 import pytest
 from fastapi.testclient import TestClient
 
-from evalwatch.api.app import create_app
-from evalwatch.config import Settings
-from evalwatch.db import init_db
-from evalwatch.evaluators import DEFAULT_SUITE, build_suite
-from evalwatch.schemas import Interaction
+from evalx.api.app import create_app
+from evalx.config import Settings
+from evalx.db import init_db
+from evalx.evaluators import DEFAULT_SUITE, build_suite
+from evalx.schemas import Interaction
 
 
 @pytest.fixture

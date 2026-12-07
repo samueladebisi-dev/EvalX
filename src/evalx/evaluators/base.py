@@ -12,7 +12,7 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from typing import Any
 
-from evalwatch.schemas import Interaction
+from evalx.schemas import Interaction
 
 
 @dataclass(frozen=True)

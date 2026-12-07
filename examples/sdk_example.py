@@ -1,11 +1,11 @@
-"""Send live traffic from your chatbot to evalwatch with the SDK.
+"""Send live traffic from your chatbot to evalx with the SDK.
 
-Start the server first (`evalwatch serve`), then run: python examples/sdk_example.py
+Start the server first (`evalx serve`), then run: python examples/sdk_example.py
 """
 
-from evalwatch.sdk import EvalWatch
+from evalx.sdk import EvalX
 
-ew = EvalWatch("http://127.0.0.1:8000", app="sdk-demo", version="v0.1")
+ew = EvalX("http://127.0.0.1:8000", app="sdk-demo", version="v0.1")
 
 KB = ["Refunds are processed within 5 business days after we receive the returned item."]
 

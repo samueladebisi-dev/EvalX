@@ -21,6 +21,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ---------------------------------------------------------------------------
-This project bundles Chart.js 4.4.1 (src/evalwatch/api/static/vendor/chart.umd.js),
+This project bundles Chart.js 4.4.1 (src/evalx/api/static/vendor/chart.umd.js),
 (c) Chart.js Contributors, MIT License. Its license text is in
-src/evalwatch/api/static/vendor/CHART_JS_LICENSE.md.
+src/evalx/api/static/vendor/CHART_JS_LICENSE.md.

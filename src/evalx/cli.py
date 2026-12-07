@@ -1,13 +1,13 @@
 """Command line interface.
 
-evalwatch serve                         run the API and dashboard
-evalwatch demo                          load the simulated demo data
-evalwatch evaluators                    list available evaluators
-evalwatch score FILE.jsonl              score interactions from a file and store them
-evalwatch eval DATASET --target mod:fn  run an offline evaluation
-evalwatch compare BASELINE CANDIDATE    compare two offline runs
-evalwatch gate BASELINE CANDIDATE       exit 1 if the candidate regressed (for CI)
-evalwatch alerts APP [--webhook URL]    check monitoring rules now
+evalx serve                         run the API and dashboard
+evalx demo                          load the simulated demo data
+evalx evaluators                    list available evaluators
+evalx score FILE.jsonl              score interactions from a file and store them
+evalx eval DATASET --target mod:fn  run an offline evaluation
+evalx compare BASELINE CANDIDATE    compare two offline runs
+evalx gate BASELINE CANDIDATE       exit 1 if the candidate regressed (for CI)
+evalx alerts APP [--webhook URL]    check monitoring rules now
 """
 
 from __future__ import annotations
@@ -18,11 +18,11 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
-from evalwatch import __version__, monitoring, runner, service
-from evalwatch.config import get_settings
-from evalwatch.db import init_db
-from evalwatch.evaluators import registry
-from evalwatch.schemas import Interaction
+from evalx import __version__, monitoring, runner, service
+from evalx.config import get_settings
+from evalx.db import init_db
+from evalx.evaluators import registry
+from evalx.schemas import Interaction
 
 
 def _session(db_url: str | None):
@@ -49,20 +49,20 @@ def cmd_serve(a: argparse.Namespace) -> int:
     if a.db:
         import os
 
-        os.environ["EVALWATCH_DATABASE_URL"] = a.db
-    uvicorn.run("evalwatch.api.app:create_app", factory=True, host=a.host, port=a.port, reload=a.reload)
+        os.environ["EVALX_DATABASE_URL"] = a.db
+    uvicorn.run("evalx.api.app:create_app", factory=True, host=a.host, port=a.port, reload=a.reload)
     return 0
 
 
 def cmd_demo(a: argparse.Namespace) -> int:
-    from evalwatch import demo
+    from evalx import demo
 
     suite = service.load_suite(a.suite)
     with _session(a.db) as s:
         stats = demo.seed_database(s, suite, days=a.days, per_day=a.per_day, with_runs=not a.no_runs)
     print(
         f"Loaded {stats['interactions']:,} simulated interactions and {stats['runs']} evaluation runs "
-        f"for app '{demo.APP}'. Start the dashboard with: evalwatch serve"
+        f"for app '{demo.APP}'. Start the dashboard with: evalx serve"
     )
     if a.write_dataset:
         print(f"Wrote {demo.write_dataset(a.write_dataset)}")
@@ -89,7 +89,7 @@ def cmd_score(a: argparse.Namespace) -> int:
 
 def cmd_eval(a: argparse.Namespace) -> int:
     if a.target.startswith("demo:"):
-        from evalwatch import demo
+        from evalx import demo
 
         target = demo.make_target(a.target.split(":", 1)[1])
     else:
@@ -171,9 +171,9 @@ def cmd_alerts(a: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(prog="evalwatch", description="Evaluation and monitoring for LLM chatbots.")
-    p.add_argument("--version", action="version", version=f"evalwatch {__version__}")
-    p.add_argument("--db", help="database URL (default: $EVALWATCH_DATABASE_URL or sqlite:///./evalwatch.db)")
+    p = argparse.ArgumentParser(prog="evalx", description="Evaluation and monitoring for LLM chatbots.")
+    p.add_argument("--version", action="version", version=f"evalx {__version__}")
+    p.add_argument("--db", help="database URL (default: $EVALX_DATABASE_URL or sqlite:///./evalx.db)")
     sub = p.add_subparsers(dest="command", required=True)
 
     s = sub.add_parser("serve", help="run the API and dashboard")

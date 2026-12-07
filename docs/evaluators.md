@@ -25,8 +25,8 @@ and a `detail` dict explaining the score. Evaluators skip interactions that lack
 ## Writing your own
 
 ```python
-from evalwatch.evaluators import Evaluator, registry
-from evalwatch.schemas import Interaction
+from evalx.evaluators import Evaluator, registry
+from evalx.schemas import Interaction
 
 
 @registry.register

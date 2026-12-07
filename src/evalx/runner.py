@@ -18,10 +18,10 @@ from typing import Any
 
 from sqlalchemy.orm import Session
 
-from evalwatch import service
-from evalwatch.db import Run
-from evalwatch.evaluators import Evaluator
-from evalwatch.schemas import Interaction
+from evalx import service
+from evalx.db import Run
+from evalx.evaluators import Evaluator
+from evalx.schemas import Interaction
 
 
 @dataclass

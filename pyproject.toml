@@ -3,7 +3,7 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "evalwatch"
+name = "evalx"
 version = "0.1.0"
 description = "Evaluation and monitoring for LLM-powered chatbots: score every answer, compare releases, catch regressions and drift."
 readme = "README.md"
@@ -31,13 +31,13 @@ dependencies = [
 dev = ["pytest>=7.4", "pytest-cov>=4.1", "ruff>=0.4"]
 
 [project.scripts]
-evalwatch = "evalwatch.cli:main"
+evalx = "evalx.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-evalwatch = ["api/templates/*.html", "api/static/*", "api/static/vendor/*"]
+evalx = ["api/templates/*.html", "api/static/*", "api/static/vendor/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

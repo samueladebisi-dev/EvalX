@@ -11,7 +11,7 @@ flowchart LR
     Q -- "batched HTTP POST" --> API
     R --> SVC
 
-    subgraph evalwatch
+    subgraph evalx
         API[FastAPI: /api/v1] --> SVC[Service layer]
         SVC --> EV[Evaluator suite]
         EV --> SVC

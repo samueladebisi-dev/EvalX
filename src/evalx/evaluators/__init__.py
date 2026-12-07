@@ -1,7 +1,7 @@
 """Built-in evaluators. Importing this package registers all of them."""
 
-from evalwatch.evaluators import grounding, judge, operational, quality, safety  # noqa: F401  (registration)
-from evalwatch.evaluators.base import EvalResult, Evaluator, Registry, build_suite, registry, run_suite
+from evalx.evaluators import grounding, judge, operational, quality, safety  # noqa: F401  (registration)
+from evalx.evaluators.base import EvalResult, Evaluator, Registry, build_suite, registry, run_suite
 
 #: used when an app does not configure its own suite. The judge is excluded because it needs a model.
 DEFAULT_SUITE: list[str | dict] = [

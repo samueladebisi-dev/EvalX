@@ -5,7 +5,7 @@ import random
 
 import pytest
 
-from evalwatch import stats
+from evalx import stats
 
 
 def test_bootstrap_ci_brackets_mean_and_is_deterministic():

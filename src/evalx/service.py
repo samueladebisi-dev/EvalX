@@ -13,11 +13,11 @@ import yaml
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from evalwatch import stats
-from evalwatch.db import InteractionRow, Run, ScoreRow
-from evalwatch.evaluators import DEFAULT_SUITE, Evaluator, build_suite, run_suite
-from evalwatch.pricing import estimate_cost
-from evalwatch.schemas import Comparison, Interaction, MetricSummary
+from evalx import stats
+from evalx.db import InteractionRow, Run, ScoreRow
+from evalx.evaluators import DEFAULT_SUITE, Evaluator, build_suite, run_suite
+from evalx.pricing import estimate_cost
+from evalx.schemas import Comparison, Interaction, MetricSummary
 
 
 def load_suite(path: str | None) -> list[Evaluator]:

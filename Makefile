@@ -15,19 +15,19 @@ test:
 	pytest
 
 cov:
-	pytest --cov=evalwatch --cov-report=term-missing
+	pytest --cov=evalx --cov-report=term-missing
 
 demo:
-	evalwatch demo
+	evalx demo
 
 serve:
-	evalwatch serve --reload
+	evalx serve --reload
 
 docker:
 	docker compose up --build
 
 # Example release gate: compare two offline runs and fail on a regression
 gate:
-	evalwatch eval examples/datasets/acme_support_eval.jsonl --target demo:v1.1 --app acme-support --version v1.1 --name baseline
-	evalwatch eval examples/datasets/acme_support_eval.jsonl --target demo:v1.2 --app acme-support --version v1.2 --name candidate
-	evalwatch gate baseline candidate
+	evalx eval examples/datasets/acme_support_eval.jsonl --target demo:v1.1 --app acme-support --version v1.1 --name baseline
+	evalx eval examples/datasets/acme_support_eval.jsonl --target demo:v1.2 --app acme-support --version v1.2 --name candidate
+	evalx gate baseline candidate

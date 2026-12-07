@@ -15,11 +15,11 @@ from fastapi.templating import Jinja2Templates
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from evalwatch import __version__, monitoring, runner, service
-from evalwatch.config import Settings, get_settings
-from evalwatch.db import InteractionRow, Run, init_db
-from evalwatch.evaluators import registry
-from evalwatch.schemas import (
+from evalx import __version__, monitoring, runner, service
+from evalx.config import Settings, get_settings
+from evalx.db import InteractionRow, Run, init_db
+from evalx.evaluators import registry
+from evalx.schemas import (
     Alert,
     Comparison,
     IngestResponse,
@@ -55,7 +55,7 @@ auth = require_key
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or get_settings()
     app = FastAPI(
-        title="evalwatch",
+        title="evalx",
         version=__version__,
         description="Evaluation and monitoring for LLM-powered chatbots.",
     )

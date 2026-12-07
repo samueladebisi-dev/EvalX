@@ -12,16 +12,12 @@ def _float(name: str, default: float) -> float:
 
 @dataclass(frozen=True)
 class Settings:
-    database_url: str = field(
-        default_factory=lambda: os.getenv("EVALX_DATABASE_URL", "sqlite:///./evalx.db")
-    )
+    database_url: str = field(default_factory=lambda: os.getenv("EVALX_DATABASE_URL", "sqlite:///./evalx.db"))
     api_key: str | None = field(default_factory=lambda: os.getenv("EVALX_API_KEY") or None)
     suite_file: str | None = field(default_factory=lambda: os.getenv("EVALX_SUITE_FILE") or None)
     # alerting defaults, overridable per deployment
     alert_min_pass_rate: float = field(default_factory=lambda: _float("EVALX_ALERT_MIN_PASS_RATE", 0.75))
-    alert_max_p95_latency_ms: float = field(
-        default_factory=lambda: _float("EVALX_ALERT_MAX_P95_MS", 4000)
-    )
+    alert_max_p95_latency_ms: float = field(default_factory=lambda: _float("EVALX_ALERT_MAX_P95_MS", 4000))
     alert_max_psi: float = field(default_factory=lambda: _float("EVALX_ALERT_MAX_PSI", 0.25))
 
 

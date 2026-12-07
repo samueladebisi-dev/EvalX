@@ -95,11 +95,7 @@ class JudgeClient:
     @classmethod
     def from_env(cls) -> JudgeClient:
         provider = os.getenv("EVALX_JUDGE_PROVIDER", "openai_compatible")
-        key = (
-            os.getenv("ANTHROPIC_API_KEY")
-            if provider == "anthropic"
-            else os.getenv("EVALX_JUDGE_API_KEY")
-        )
+        key = os.getenv("ANTHROPIC_API_KEY") if provider == "anthropic" else os.getenv("EVALX_JUDGE_API_KEY")
         model = os.getenv("EVALX_JUDGE_MODEL")
         if not model:
             raise JudgeError("set EVALX_JUDGE_MODEL to use the llm_judge evaluator")
